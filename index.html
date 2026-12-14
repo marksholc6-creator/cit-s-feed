@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Витрина YML-фида семинаров — CIT Consulting (cit-s.ru)</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --border: #dfe5ef;
+      --border-strong: #c8d2e3;
+      --text: #162033;
+      --text-muted: #55627a;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .page {
+      max-inline-size: 1380px;
+      margin-inline: auto;
+      padding: 1.25rem 1.25rem 3rem;
+    }
+
+    /* Header */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow);
+      margin-block-end: 1rem;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-block-end: 0.5rem;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.25rem, 2vw, 1.6rem);
+      line-height: 1.25;
+    }
+
+    .hero-sub {
+      margin: 0.35rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .hero-sub a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .hero-sub a:hover {
+      text-decoration: underline;
+    }
+
+    .feed-bar {
+      margin-block-start: 1.1rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .feed-url-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1 1 420px;
+    }
+
+    .feed-url-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .feed-url-code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.65rem;
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      user-select: all;
+      overflow-wrap: anywhere;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    button, .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    button:hover, .btn-link:hover {
+      background: var(--surface-muted);
+      border-color: var(--primary);
+    }
+
+    button:focus-visible, .btn-link:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-success {
+      background: var(--success-soft);
+      border-color: #86efac;
+      color: var(--success);
+    }
+    .btn-success:hover {
+      background: #dcfce7;
+      border-color: var(--success);
+    }
+
+    /* Stats cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin-block-end: 1rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.15rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-block-start: 0.2rem;
+      color: var(--text);
+    }
+
+    .stat-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-block-start: 0.15rem;
+    }
+
+    /* Filters */
+    .filters {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow);
+      margin-block-end: 1rem;
+      display: grid;
+      grid-template-columns: 2fr repeat(4, minmax(150px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    @media (width < 1050px) {
+      .filters {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (width < 600px) {
+      .filters {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .field input, .field select {
+      inline-size: 100%;
+      font: inherit;
+      font-size: 0.88rem;
+      padding: 0.52rem 0.7rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .results-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-block-end: 0.65rem;
+      padding-inline: 0.25rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive table (Modern Web Guidance pattern) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: 76vh;
+      container-type: inline-size;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table.catalog-table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      --label-2: "Даты и время";
+      --label-3: "Рубрика / Формат";
+      --label-4: "Лектор";
+      --label-5: "Стоимость";
+      --label-6: "Действия";
+    }
+
+    .catalog-table caption {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .catalog-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    .catalog-table thead th {
+      background: var(--surface-muted);
+      border-block-end: 1px solid var(--border-strong);
+      padding: 0.75rem 0.9rem;
+      text-align: start;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .catalog-table tbody tr:hover td,
+    .catalog-table tbody tr:hover th {
+      background: #f8fbff;
+    }
+
+    .catalog-table tbody th,
+    .catalog-table tbody td {
+      padding: 0.85rem 0.9rem;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+      text-align: start;
+      background: var(--surface);
+    }
+
+    .catalog-table tbody th {
+      font-weight: 600;
+      min-inline-size: 260px;
+      max-inline-size: 430px;
+    }
+
+    .seminar-title-btn {
+      all: unset;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.94rem;
+      line-height: 1.38;
+      display: block;
+    }
+    .seminar-title-btn:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+    .seminar-title-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin-block-start: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .id-pill {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 0.08rem 0.42rem;
+      border-radius: 5px;
+      color: var(--text-muted);
+    }
+
+    .ext-link {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .ext-link:hover {
+      text-decoration: underline;
+    }
+
+    .date-main {
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .date-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-block-start: 0.15rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      line-height: 1.3;
+    }
+    .tag-cat {
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-block-end: 0.3rem;
+    }
+    .tag-fmt {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .tag-fmt-online {
+      background: var(--success-soft);
+      border: 1px solid #bbf7d0;
+      color: var(--success);
+    }
+    .tag-past {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    .price-main {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .price-split {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-block-start: 0.18rem;
+      white-space: nowrap;
+    }
+
+    .lector-cell {
+      font-size: 0.86rem;
+      min-inline-size: 170px;
+      max-inline-size: 240px;
+    }
+
+    @container (width < 780px) {
+      .catalog-table,
+      .catalog-table thead,
+      .catalog-table tbody,
+      .catalog-table tr,
+      .catalog-table th,
+      .catalog-table td {
+        display: block;
+      }
+
+      .catalog-table thead {
+        display: none;
+      }
+
+      .catalog-table tbody tr {
+        border-block-end: 2px solid var(--border-strong);
+        padding-block: 0.35rem;
+      }
+
+      .catalog-table tbody th,
+      .catalog-table tbody td {
+        max-inline-size: none;
+        min-inline-size: 0;
+        border-block-end: 1px dashed var(--border);
+        padding: 0.55rem 1rem;
+      }
+
+      .catalog-table tbody td:last-child {
+        border-block-end: none;
+      }
+
+      .catalog-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 1;
+        background: var(--surface-muted);
+      }
+
+      .catalog-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 600; color: var(--text-muted); }
+      .catalog-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 600; color: var(--text-muted); display: block; margin-block-end: 0.25rem; }
+      .catalog-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 600; color: var(--text-muted); }
+      .catalog-table td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 600; color: var(--text-muted); }
+    }
+
+    .status-box {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Native Modal Dialog (Modern Web Guidance pattern) */
+    dialog#programDialog {
+      max-inline-size: min(880px, 94vw);
+      inline-size: 100%;
+      max-block-size: 88vh;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 0;
+      color: var(--text);
+      background: var(--surface);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background-color: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-inner {
+      display: flex;
+      flex-direction: column;
+      max-block-size: 88vh;
+    }
+
+    .dialog-header {
+      padding: 1.15rem 1.4rem;
+      border-block-end: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface-muted);
+    }
+
+    .dialog-header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+
+    .dialog-tabs {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.65rem 1.4rem;
+      border-block-end: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .tab-btn[aria-pressed="true"] {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .dialog-body {
+      padding: 1.25rem 1.4rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .program-render h3, .program-render h4 {
+      margin: 1.1rem 0 0.45rem;
+      color: var(--text);
+      font-size: 1.02rem;
+    }
+    .program-render h3:first-child {
+      margin-block-start: 0;
+    }
+    .program-render p {
+      margin: 0.45rem 0;
+    }
+    .program-render ul, .program-render ol {
+      margin: 0.45rem 0 0.85rem;
+      padding-inline-start: 1.35rem;
+    }
+    .program-render li {
+      margin-block: 0.22rem;
+    }
+    .program-render table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      margin-block: 0.8rem;
+      font-size: 0.9rem;
+    }
+    .program-render td, .program-render th {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+      vertical-align: top;
+    }
+
+    .params-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.6rem;
+    }
+    .param-item {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.75rem;
+    }
+    .param-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .param-val {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-block-start: 0.15rem;
+      overflow-wrap: anywhere;
+    }
+
+    pre.xml-preview {
+      margin: 0;
+      padding: 1rem;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .dialog-footer {
+      padding: 0.85rem 1.4rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--surface-muted);
+    }
+
+    .toast {
+      position: fixed;
+      inset-block-end: 1.25rem;
+      inset-inline-end: 1.25rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="brand-badge">CIT Consulting • ООО УЦ «СиАйТи»</div>
+          <h1>Витрина автоматически обновляемого YML-фида семинаров</h1>
+          <p class="hero-sub">
+            Источник данных: <a href="https://cit-s.ru/" target="_blank" rel="noopener">cit-s.ru</a> •
+            Автообновление каждые 6 часов через GitHub Actions
+          </p>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="downloadCsvBtn" class="btn-success">Скачать в Excel (CSV)</button>
+          <a href="./feed.xml" target="_blank" rel="noopener" class="btn-link">Открыть XML-код</a>
+        </div>
+      </div>
+
+      <div class="feed-bar">
+        <div class="feed-url-box">
+          <span class="feed-url-label">Ссылка для интеграции:</span>
+          <code class="feed-url-code" id="feedUrlText">https://marksholc6-creator.github.io/cit-s-feed/feed.xml</code>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="copyXmlBtn" class="btn-primary">Скопировать ссылку XML</button>
+          <button type="button" id="copyYmlBtn">Скопировать .YML</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Сводная статистика фида">
+      <div class="stat-card">
+        <div class="stat-label">Семинаров в фиде</div>
+        <div class="stat-value" id="statTotal">—</div>
+        <div class="stat-note" id="statAvailNote">Загрузка данных…</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Период расписания</div>
+        <div class="stat-value" id="statDates">—</div>
+        <div class="stat-note" id="statCategoriesNote">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Диапазон стоимости</div>
+        <div class="stat-value" id="statPrices">—</div>
+        <div class="stat-note">Базовый тариф (онлайн / 1 сессия)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Дата сборки фида</div>
+        <div class="stat-value" id="statUpdated">—</div>
+        <div class="stat-note">Московское время (МСК)</div>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="Поиск и фильтрация семинаров">
+      <div class="field">
+        <label for="searchInput">Поиск по названию, ID, лектору или программе</label>
+        <input type="search" id="searchInput" placeholder="Например: ФСБУ, НДС, Воробьева, 44-ФЗ, 4834…">
+      </div>
+      <div class="field">
+        <label for="categorySelect">Тематическая рубрика</label>
+        <select id="categorySelect">
+          <option value="">Все рубрики</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="formatSelect">Формат участия</label>
+        <select id="formatSelect">
+          <option value="">Все форматы</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="monthSelect">Месяц проведения</label>
+        <select id="monthSelect">
+          <option value="">Все месяцы</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sortSelect">Сортировка</label>
+        <select id="sortSelect">
+          <option value="date-asc">По дате (ближайшие)</option>
+          <option value="price-asc">По цене (сначала дешевле)</option>
+          <option value="price-desc">По цене (сначала дороже)</option>
+          <option value="name-asc">По алфавиту (А–Я)</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="results-toolbar">
+      <div id="resultsCounter">Загрузка фида…</div>
+      <div>
+        <label>
+          <input type="checkbox" id="includePastToggle">
+          Показать также прошедшие даты из таблицы сайта
+        </label>
+      </div>
+    </div>
+
+    <div tabindex="0" role="region" aria-labelledby="seminars-table-caption" class="table-wrapper">
+      <table class="catalog-table">
+        <caption id="seminars-table-caption">Список семинаров Учебного центра СиАйТи из YML-фида</caption>
+        <thead>
+          <tr>
+            <th scope="col">Семинар</th>
+            <th scope="col">Даты и время</th>
+            <th scope="col">Рубрика и формат</th>
+            <th scope="col">Лектор</th>
+            <th scope="col">Стоимость</th>
+            <th scope="col">Программа</th>
+          </tr>
+        </thead>
+        <tbody id="catalogBody">
+          <tr>
+            <td colspan="6" class="status-box">Загружаем актуальный фид семинаров…</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Модальное окно просмотра программы и параметров семинара -->
+  <dialog id="programDialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <div class="meta-row" id="dialogMetaTop"></div>
+          <h1 id="dialogTitle">Программа семинара</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" autofocus aria-label="Закрыть окно">✕ Закрыть</button>
+        </form>
+      </div>
+
+      <div class="dialog-tabs">
+        <button type="button" class="tab-btn" data-tab="html" aria-pressed="true">Описание и программа (HTML)</button>
+        <button type="button" class="tab-btn" data-tab="params" aria-pressed="false">Все параметры &lt;param&gt;</button>
+        <button type="button" class="tab-btn" data-tab="xml" aria-pressed="false">Исходный XML-блок &lt;offer&gt;</button>
+      </div>
+
+      <div class="dialog-body">
+        <div id="tabPanelHtml" class="program-render"></div>
+        <div id="tabPanelParams" hidden>
+          <div class="params-grid" id="paramsGrid"></div>
+        </div>
+        <div id="tabPanelXml" hidden>
+          <pre class="xml-preview" id="xmlPreviewBox"></pre>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <a id="dialogSiteLink" href="https://cit-s.ru/" target="_blank" rel="noopener" class="btn-link">Открыть карточку на cit-s.ru ↗</a>
+        <form method="dialog">
+          <button type="submit" class="btn-primary">Готово</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    const ALLOWED_HTML_ELEMENTS = [
+      'h3', 'h4', 'p', 'ul', 'ol', 'li', 'strong', 'b', 'em', 'i', 'br',
+      'table', 'thead', 'tbody', 'tr', 'th', 'td'
+    ];
+    const ALLOWED_HTML_ATTRS = [];
+
+    let domPurifyPromise;
+    function loadDOMPurify() {
+      domPurifyPromise ??= import('https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.es.mjs')
+        .then((mod) => mod.default ?? mod);
+      return domPurifyPromise;
+    }
+
+    async function safeSetHTML(el, html) {
+      if ('setHTML' in Element.prototype) {
+        el.setHTML(html, {
+          sanitizer: { elements: ALLOWED_HTML_ELEMENTS, attributes: ALLOWED_HTML_ATTRS }
+        });
+      } else {
+        const DOMPurify = await loadDOMPurify();
+        el.innerHTML = DOMPurify.sanitize(html, {
+          ALLOWED_TAGS: [...ALLOWED_HTML_ELEMENTS, '#text'],
+          ALLOWED_ATTR: ALLOWED_HTML_ATTRS,
+          ALLOW_ARIA_ATTR: false,
+          ALLOW_DATA_ATTR: false,
+          KEEP_CONTENT: false
+        });
+      }
+    }
+
+    const dialog = document.getElementById('programDialog');
+    // Mandatory fallback for browsers without native <dialog closedby="any">
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      dialog.addEventListener('click', (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const isDialogContent = (
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width
+        );
+        if (isDialogContent) return;
+        dialog.close();
+      });
+    }
+
+    const MONTH_NAMES = {
+      '01': 'Январь', '02': 'Февраль', '03': 'Март', '04': 'Апрель',
+      '05': 'Май', '06': 'Июнь', '07': 'Июль', '08': 'Август',
+      '09': 'Сентябрь', '10': 'Октябрь', '11': 'Ноябрь', '12': 'Декабрь'
+    };
+
+    const fmtMoney = new Intl.NumberFormat('ru-RU');
+    let allOffers = [];
+    let categoriesMap = new Map();
+
+    const baseDirUrl = new URL('./', window.location.href).href;
+    const xmlFeedUrl = new URL('./feed.xml', baseDirUrl).href;
+    const ymlFeedUrl = new URL('./cit-s-seminars.yml', baseDirUrl).href;
+    document.getElementById('feedUrlText').textContent = xmlFeedUrl;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('visible');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('visible'), 2400);
+    }
+
+    document.getElementById('copyXmlBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(xmlFeedUrl);
+      showToast('Ссылка feed.xml скопирована в буфер обмена');
+    });
+
+    document.getElementById('copyYmlBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(ymlFeedUrl);
+      showToast('Ссылка cit-s-seminars.yml скопирована');
+    });
+
+    async function loadFeed(includePast = false) {
+      const tbody = document.getElementById('catalogBody');
+      tbody.innerHTML = '<tr><td colspan="6" class="status-box">Загружаем данные фида…</td></tr>';
+
+      const targetFile = includePast ? './cit-s-seminars-all.yml' : './feed.xml';
+      try {
+        const res = await fetch(`${targetFile}?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const xmlText = await res.text();
+        parseFeedXml(xmlText);
+        populateFilterOptions();
+        renderTable();
+      } catch (err) {
+        tbody.innerHTML = '';
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 6;
+        td.className = 'status-box';
+        td.textContent = `Ошибка загрузки фида (${targetFile}): ${err.message}`;
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      }
+    }
+
+    function parseFeedXml(xmlText) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlText, 'application/xml');
+      const catalogEl = doc.querySelector('yml_catalog');
+      const feedDate = catalogEl?.getAttribute('date') || '—';
+
+      categoriesMap = new Map();
+      for (const c of doc.querySelectorAll('categories > category')) {
+        categoriesMap.set(c.getAttribute('id'), c.textContent.trim());
+      }
+
+      const serializer = new XMLSerializer();
+      allOffers = [];
+
+      for (const offerEl of doc.querySelectorAll('offers > offer')) {
+        const getText = (tag) => offerEl.querySelector(tag)?.textContent?.trim() || '';
+        const params = [];
+        const paramLookup = {};
+        for (const p of offerEl.querySelectorAll('param')) {
+          const name = p.getAttribute('name') || '';
+          const unit = p.getAttribute('unit') || '';
+          const order = p.getAttribute('order') || '';
+          const val = p.textContent.trim();
+          params.push({ name, unit, order, val });
+          if (name !== 'План') {
+            paramLookup[name] = val;
+          }
+        }
+
+        const startIso = paramLookup['Дата начала'] || '';
+        const monthKey = startIso ? startIso.slice(0, 7) : '';
+        const descHtml = getText('description');
+        const plainSearch = [
+          offerEl.getAttribute('id'),
+          getText('name'),
+          paramLookup['Преподаватель'] || '',
+          categoriesMap.get(getText('categoryId')) || '',
+          descHtml.replace(/<[^>]+>/g, ' ')
+        ].join(' ').toLowerCase();
+
+        allOffers.push({
+          id: offerEl.getAttribute('id') || '',
+          available: offerEl.getAttribute('available') !== 'false',
+          name: getText('name'),
+          url: getText('url'),
+          price: parseInt(getText('price'), 10) || 0,
+          onlinePrice: paramLookup['Стоимость онлайн-участия'] ? parseInt(paramLookup['Стоимость онлайн-участия'], 10) : null,
+          offlinePrice: paramLookup['Стоимость очного участия'] ? parseInt(paramLookup['Стоимость очного участия'], 10) : null,
+          categoryId: getText('categoryId'),
+          categoryName: categoriesMap.get(getText('categoryId')) || 'Семинары',
+          picture: getText('picture'),
+          descriptionHtml: descHtml,
+          startIso,
+          endIso: paramLookup['Дата окончания'] || startIso,
+          datesDisplay: paramLookup['Даты проведения'] || startIso,
+          timeRange: paramLookup['Время проведения'] || '',
+          hours: paramLookup['Продолжительность'] || '',
+          days: paramLookup['Продолжительность (дни)'] || '1',
+          format: paramLookup['Формат обучения'] || '',
+          eduType: paramLookup['Тип обучения'] || 'Семинар',
+          city: paramLookup['Город'] || 'Москва',
+          venue: paramLookup['Место проведения'] || '',
+          lector: paramLookup['Преподаватель'] || '',
+          monthKey,
+          params,
+          rawXml: serializer.serializeToString(offerEl),
+          plainSearch
+        });
+      }
+
+      // Обновляем карточки статистики
+      const activeCount = allOffers.filter(o => o.available).length;
+      document.getElementById('statTotal').textContent = String(allOffers.length);
+      document.getElementById('statAvailNote').textContent =
+        activeCount === allOffers.length
+          ? `Все ${activeCount} открыты для записи`
+          : `Актуальных: ${activeCount}, прошедших: ${allOffers.length - activeCount}`;
+
+      const datesSorted = allOffers.map(o => o.startIso).filter(Boolean).sort();
+      const endSorted = allOffers.map(o => o.endIso).filter(Boolean).sort();
+      if (datesSorted.length) {
+        const fmtIso = (iso) => iso.split('-').reverse().join('.');
+        document.getElementById('statDates').textContent =
+          `${fmtIso(datesSorted[0])} – ${fmtIso(endSorted[endSorted.length - 1])}`;
+      }
+      document.getElementById('statCategoriesNote').textContent =
+        `Тематических рубрик: ${categoriesMap.size}`;
+
+      const prices = allOffers.map(o => o.price).filter(p => p > 0);
+      if (prices.length) {
+        const minP = Math.min(...prices);
+        const maxP = Math.max(...allOffers.map(o => o.offlinePrice || o.price));
+        document.getElementById('statPrices').textContent =
+          `${fmtMoney.format(minP)} – ${fmtMoney.format(maxP)} ₽`;
+      }
+      document.getElementById('statUpdated').textContent = feedDate;
+    }
+
+    function populateFilterOptions() {
+      const catSelect = document.getElementById('categorySelect');
+      const prevCat = catSelect.value;
+      const catCounts = new Map();
+      for (const o of allOffers) {
+        catCounts.set(o.categoryId, (catCounts.get(o.categoryId) || 0) + 1);
+      }
+      catSelect.innerHTML = '<option value="">Все рубрики</option>';
+      for (const [id, name] of categoriesMap.entries()) {
+        const cnt = catCounts.get(id) || 0;
+        if (!cnt) continue;
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = `${name} (${cnt})`;
+        catSelect.appendChild(opt);
+      }
+      catSelect.value = prevCat;
+
+      const fmtSelect = document.getElementById('formatSelect');
+      const prevFmt = fmtSelect.value;
+      const fmts = [...new Set(allOffers.map(o => o.format).filter(Boolean))];
+      fmtSelect.innerHTML = '<option value="">Все форматы</option>';
+      for (const f of fmts) {
+        const cnt = allOffers.filter(o => o.format === f).length;
+        const opt = document.createElement('option');
+        opt.value = f;
+        opt.textContent = `${f} (${cnt})`;
+        fmtSelect.appendChild(opt);
+      }
+      fmtSelect.value = prevFmt;
+
+      const monthSelect = document.getElementById('monthSelect');
+      const prevMonth = monthSelect.value;
+      const months = [...new Set(allOffers.map(o => o.monthKey).filter(Boolean))].sort();
+      monthSelect.innerHTML = '<option value="">Все месяцы</option>';
+      for (const mk of months) {
+        const [y, m] = mk.split('-');
+        const cnt = allOffers.filter(o => o.monthKey === mk).length;
+        const opt = document.createElement('option');
+        opt.value = mk;
+        opt.textContent = `${MONTH_NAMES[m] || m} ${y} (${cnt})`;
+        monthSelect.appendChild(opt);
+      }
+      monthSelect.value = prevMonth;
+    }
+
+    function getFilteredOffers() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cat = document.getElementById('categorySelect').value;
+      const fmt = document.getElementById('formatSelect').value;
+      const month = document.getElementById('monthSelect').value;
+      const sort = document.getElementById('sortSelect').value;
+
+      const list = allOffers.filter((o) => {
+        if (cat && o.categoryId !== cat) return false;
+        if (fmt && o.format !== fmt) return false;
+        if (month && o.monthKey !== month) return false;
+        if (q && !o.plainSearch.includes(q)) return false;
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sort === 'price-asc') return a.price - b.price;
+        if (sort === 'price-desc') return b.price - a.price;
+        if (sort === 'name-asc') return a.name.localeCompare(b.name, 'ru');
+        return a.startIso.localeCompare(b.startIso) || a.id.localeCompare(b.id);
+      });
+
+      return list;
+    }
+
+    function renderTable() {
+      const list = getFilteredOffers();
+      document.getElementById('resultsCounter').textContent =
+        `Найдено семинаров: ${list.length} из ${allOffers.length}`;
+
+      const tbody = document.getElementById('catalogBody');
+      tbody.replaceChildren();
+
+      if (list.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 6;
+        td.className = 'status-box';
+        td.textContent = 'По выбранным фильтрам семинары не найдены. Попробуйте сбросить условия поиска.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      for (const o of list) {
+        const tr = document.createElement('tr');
+
+        // 1. Row header: Seminar title + ID + link
+        const th = document.createElement('th');
+        th.scope = 'row';
+        const titleBtn = document.createElement('button');
+        titleBtn.type = 'button';
+        titleBtn.className = 'seminar-title-btn';
+        titleBtn.textContent = o.name;
+        titleBtn.addEventListener('click', () => openOfferDialog(o));
+        th.appendChild(titleBtn);
+
+        const meta = document.createElement('div');
+        meta.className = 'meta-row';
+        const idSpan = document.createElement('span');
+        idSpan.className = 'id-pill';
+        idSpan.textContent = `ID: ${o.id}`;
+        meta.appendChild(idSpan);
+
+        if (!o.available) {
+          const pastBadge = document.createElement('span');
+          pastBadge.className = 'tag tag-past';
+          pastBadge.textContent = 'Завершён';
+          meta.appendChild(pastBadge);
+        }
+
+        const siteA = document.createElement('a');
+        siteA.className = 'ext-link';
+        siteA.href = o.url;
+        siteA.target = '_blank';
+        siteA.rel = 'noopener';
+        siteA.textContent = 'cit-s.ru ↗';
+        meta.appendChild(siteA);
+        th.appendChild(meta);
+        tr.appendChild(th);
+
+        // 2. Dates & duration
+        const tdDate = document.createElement('td');
+        const dMain = document.createElement('div');
+        dMain.className = 'date-main';
+        dMain.textContent = o.datesDisplay;
+        tdDate.appendChild(dMain);
+
+        const dSub = document.createElement('div');
+        dSub.className = 'date-sub';
+        dSub.textContent = `${o.timeRange} • ${o.hours} ак. ч.`;
+        tdDate.appendChild(dSub);
+        tr.appendChild(tdDate);
+
+        // 3. Category & format
+        const tdCat = document.createElement('td');
+        const catBadge = document.createElement('div');
+        catBadge.className = 'tag tag-cat';
+        catBadge.textContent = o.categoryName;
+        tdCat.appendChild(catBadge);
+        tdCat.appendChild(document.createElement('br'));
+
+        const fmtBadge = document.createElement('span');
+        fmtBadge.className = o.format === 'Онлайн (вебинар)' ? 'tag tag-fmt-online' : 'tag tag-fmt';
+        fmtBadge.textContent = o.format;
+        tdCat.appendChild(fmtBadge);
+        tr.appendChild(tdCat);
+
+        // 4. Lecturer
+        const tdLector = document.createElement('td');
+        tdLector.className = 'lector-cell';
+        tdLector.textContent = o.lector || '—';
+        tr.appendChild(tdLector);
+
+        // 5. Price
+        const tdPrice = document.createElement('td');
+        const pMain = document.createElement('div');
+        pMain.className = 'price-main';
+        pMain.textContent = o.onlinePrice && o.offlinePrice
+          ? `от ${fmtMoney.format(o.price)} ₽`
+          : `${fmtMoney.format(o.price)} ₽`;
+        tdPrice.appendChild(pMain);
+
+        if (o.onlinePrice && o.offlinePrice) {
+          const pSplit = document.createElement('div');
+          pSplit.className = 'price-split';
+          pSplit.textContent = `Онлайн: ${fmtMoney.format(o.onlinePrice)} ₽ / Очно: ${fmtMoney.format(o.offlinePrice)} ₽`;
+          tdPrice.appendChild(pSplit);
+        }
+        tr.appendChild(tdPrice);
+
+        // 6. Action button
+        const tdAct = document.createElement('td');
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.textContent = 'Программа';
+        openBtn.addEventListener('click', () => openOfferDialog(o));
+        tdAct.appendChild(openBtn);
+        tr.appendChild(tdAct);
+
+        frag.appendChild(tr);
+      }
+
+      tbody.appendChild(frag);
+    }
+
+    async function openOfferDialog(offer) {
+      document.getElementById('dialogTitle').textContent = offer.name;
+      document.getElementById('dialogSiteLink').href = offer.url;
+
+      const metaTop = document.getElementById('dialogMetaTop');
+      metaTop.replaceChildren();
+      for (const label of [`ID: ${offer.id}`, offer.datesDisplay, offer.categoryName, offer.format]) {
+        if (!label) continue;
+        const span = document.createElement('span');
+        span.className = 'id-pill';
+        span.textContent = label;
+        metaTop.appendChild(span);
+      }
+
+      await safeSetHTML(document.getElementById('tabPanelHtml'), offer.descriptionHtml);
+
+      const grid = document.getElementById('paramsGrid');
+      grid.replaceChildren();
+      for (const p of offer.params) {
+        const card = document.createElement('div');
+        card.className = 'param-item';
+        const nm = document.createElement('div');
+        nm.className = 'param-name';
+        nm.textContent = p.name === 'План'
+          ? `План (модуль ${p.order}): ${p.unit}`
+          : (p.unit ? `${p.name} (${p.unit})` : p.name);
+        const vl = document.createElement('div');
+        vl.className = 'param-val';
+        vl.textContent = p.val;
+        card.append(nm, vl);
+        grid.appendChild(card);
+      }
+
+      document.getElementById('xmlPreviewBox').textContent = offer.rawXml;
+      switchDialogTab('html');
+      dialog.showModal();
+    }
+
+    function switchDialogTab(tabName) {
+      for (const btn of dialog.querySelectorAll('.tab-btn')) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.tab === tabName));
+      }
+      document.getElementById('tabPanelHtml').hidden = tabName !== 'html';
+      document.getElementById('tabPanelParams').hidden = tabName !== 'params';
+      document.getElementById('tabPanelXml').hidden = tabName !== 'xml';
+    }
+
+    for (const btn of dialog.querySelectorAll('.tab-btn')) {
+      btn.addEventListener('click', () => switchDialogTab(btn.dataset.tab));
+    }
+
+    // Выгрузка отфильтрованного списка в CSV для Microsoft Excel (UTF-8 с BOM + разделитель ;)
+    document.getElementById('downloadCsvBtn').addEventListener('click', () => {
+      const list = getFilteredOffers();
+      if (!list.length) {
+        showToast('Нет данных для выгрузки');
+        return;
+      }
+      const escCsv = (val) => `"${String(val ?? '').replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`;
+      const headers = [
+        'ID', 'Доступен', 'Дата начала', 'Дата окончания', 'Даты проведения',
+        'Время', 'Часы', 'Дни', 'Название семинара', 'Рубрика', 'Формат',
+        'Лектор', 'Цена базовая (руб.)', 'Цена онлайн (руб.)', 'Цена очно (руб.)',
+        'Город', 'Место проведения', 'Ссылка'
+      ];
+      const rows = [headers.map(escCsv).join(';')];
+      for (const o of list) {
+        rows.push([
+          o.id,
+          o.available ? 'Да' : 'Нет',
+          o.startIso,
+          o.endIso,
+          o.datesDisplay,
+          o.timeRange,
+          o.hours,
+          o.days,
+          o.name,
+          o.categoryName,
+          o.format,
+          o.lector,
+          o.price,
+          o.onlinePrice || '',
+          o.offlinePrice || '',
+          o.city,
+          o.venue,
+          o.url
+        ].map(escCsv).join(';'));
+      }
+      const csvBlob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(csvBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cit-s-seminars-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Выгружено ${list.length} семинаров в CSV для Excel`);
+    });
+
+    for (const id of ['searchInput', 'categorySelect', 'formatSelect', 'monthSelect', 'sortSelect']) {
+      document.getElementById(id).addEventListener('input', renderTable);
+      document.getElementById(id).addEventListener('change', renderTable);
+    }
+
+    document.getElementById('includePastToggle').addEventListener('change', (e) => {
+      loadFeed(e.target.checked);
+    });
+
+    loadFeed(false);
+  </script>
+</body>
+</html>
