@@ -37,6 +37,7 @@ jobs:
         run: |
           mkdir -p public /tmp/cit-cache
           touch public/.nojekyll
+          cp index.html public/index.html
           node generate-feed.js --cache-dir /tmp/cit-cache --out public/cit-s-seminars.yml
           cp public/cit-s-seminars.yml public/feed.xml
           node generate-feed.js --cache-dir /tmp/cit-cache --include-past --out public/cit-s-seminars-all.yml
