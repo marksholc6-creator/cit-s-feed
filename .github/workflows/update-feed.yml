@@ -1,0 +1,54 @@
+name: Update CIT-S Seminars YML Feed
+
+on:
+  schedule:
+    # Автоматическое обновление каждые 6 часов (в 00:15, 06:15, 12:15, 18:15 UTC)
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate fresh YML feed from cit-s.ru
+        run: |
+          mkdir -p public /tmp/cit-cache
+          touch public/.nojekyll
+          node generate-feed.js --cache-dir /tmp/cit-cache --out public/cit-s-seminars.yml
+          cp public/cit-s-seminars.yml public/feed.xml
+          node generate-feed.js --cache-dir /tmp/cit-cache --include-past --out public/cit-s-seminars-all.yml
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
