@@ -13,43 +13,74 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Generate fresh YML feed from cit-s.ru (with retry)
+        run: |
+          mkdir -p public /tmp/cit-cache
+          touch public/.nojekyll
+          cp index.html public/index.html
+
+          attempt=1
+          until node generate-feed.js --cache-dir /tmp/cit-cache --out public/cit-s-seminars.yml; do
+            if [ "$attempt" -ge 3 ]; then
+              echo "Failed to fetch cit-s.ru after 3 attempts"
+              exit 1
+            fi
+            echo "Attempt $attempt failed, retrying in 15s..."
+            attempt=$((attempt + 1))
+            sleep 15
+          done
+
+          cp public/cit-s-seminars.yml public/feed.xml
+          node generate-feed.js --cache-dir /tmp/cit-cache --include-past --out public/cit-s-seminars-all.yml
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+          include-hidden-files: true
+
+  deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Generate fresh YML feed from cit-s.ru
+      - name: Wait for GitHub Pages artifact indexing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir -p public /tmp/cit-cache
-          touch public/.nojekyll
-          cp index.html public/index.html
-          node generate-feed.js --cache-dir /tmp/cit-cache --out public/cit-s-seminars.yml
-          cp public/cit-s-seminars.yml public/feed.xml
-          node generate-feed.js --cache-dir /tmp/cit-cache --include-past --out public/cit-s-seminars-all.yml
-
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./public
+          for i in 1 2 3 4 5 6; do
+            count=$(gh api "/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length' || echo "0")
+            if [ "$count" -ge 1 ]; then
+              echo "Artifact github-pages is indexed and ready (check #$i)."
+              break
+            fi
+            echo "Waiting for artifact metadata propagation (check #$i)..."
+            sleep 5
+          done
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
